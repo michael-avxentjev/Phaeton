@@ -1,0 +1,429 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    text-decoration: none;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e1e1e;
+    padding: 12px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.header-title {
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.menu-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.menu-icon span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    border-radius: 2px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card {
+    position: relative;
+    height: 342px;
+    border-radius: 20px;
+    overflow: hidden;
+    /* ← теперь обрезаем всё, что выходит за границы */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+/* Резервируем место под иконку — чтобы текст не залезал под неё */
+.card-text {
+    color: white;
+    z-index: 2;
+    max-width: 100%;
+    padding-right: 20px;
+    /* небольшой отступ от края */
+    box-sizing: border-box;
+    word-wrap: break-word;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.card-desc {
+    font-size: 14px;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+.card-icon {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 280px;
+    height: 266px;
+    z-index: 1;
+    pointer-events: none;
+    /* чтобы не мешал кликам */
+}
+
+.card-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.grid {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Desktop: 4 колонки */
+@media (min-width: 1200px) {
+    .grid {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: auto auto;
+        grid-template-areas:
+            "blue orange green green"
+            "gray gray purple purple"
+            "portfolio constructor constructor white";
+    }
+}
+
+/* Tablet: 3 колонки */
+@media (min-width: 1101px) and (max-width: 1199px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto auto;
+        grid-template-areas:
+            "blue orange green"
+            "gray purple purple"
+            "portfolio constructor white";
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1101px) {
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+            "blue orange"
+            "green gray"
+            "purple portfolio"
+            "constructor white";
+        /* ← вот так! */
+        gap: 20px;
+    }
+}
+
+/* Mobile: 1 колонка */
+@media (max-width: 767px) {
+    .grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "blue"
+            "orange"
+            "green"
+            "gray"
+            "purple"
+            "portfolio"
+            "constructor"
+            "white";
+    }
+}
+
+/* Card 1 — Синий */
+.card-blue {
+    background: linear-gradient(135deg, #2a7fff, #0056b3);
+    grid-area: blue;
+}
+/* Card 2 — Оранжевый */
+.card-orange {
+    background: linear-gradient(135deg, #ff6b35, #ff4c00);
+    grid-area: orange;
+}
+/* Card 3 — Зелёный */
+.card-green {
+    background: linear-gradient(135deg, #00bfa5, #00897b);
+    grid-area: green;
+}
+/* Card 4 — Серый */
+.card-gray {
+    background: linear-gradient(135deg, #424242, #212121);
+    grid-area: gray;
+}
+
+.card-purple {
+    background: linear-gradient(135deg, #7e57c2, #512da8);
+    grid-area: purple;
+}
+
+/* Карточка: Конструктор */
+.card-constructor {
+    background: linear-gradient(135deg, #483440, #2F1F29);
+    grid-area: constructor;
+}
+
+/* Карточка: Портфолио */
+.card-portfolio {
+    background: linear-gradient(135deg, #483440, #2F1F29);
+    grid-area: portfolio;
+}
+
+/* Card 5 — Серый */
+.card-white {
+    background: linear-gradient(135deg, #fff, #f5f5f5);
+    grid-area: white;
+}
+
+
+/* Стили для формы обратной связи */
+.contact-form {
+    background: linear-gradient(135deg, #fff, #f9f9f9);
+    /* чуть мягче, чем чистый белый */
+    color: #202020;
+    padding: 30px;
+    height: auto;
+    /* форма не фиксированной высоты */
+}
+
+.contact-form h3 {
+    font-size: 28px;
+    /* немного меньше, чтобы не доминировало */
+    margin-bottom: 24px;
+    color: #333;
+}
+
+.input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 16px;
+    background-color: #fff;
+    color: #333;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #2a7fff;
+    box-shadow: 0 0 0 3px rgba(42, 127, 255, 0.2);
+}
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #2a7fff, #0056b3);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.footer {
+    width: 100%;
+    border-radius: 20px;
+    margin-top: 20px;
+    display: grid;
+    gap: 20px;
+}
+
+/* Desktop: 4 колонки */
+@media (min-width: 1200px) {
+    .footer {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas:
+            "left right right";
+    }
+}
+
+/* Tablet: 3 колонки */
+@media (min-width: 1101px) and (max-width: 1199px) {
+    .footer {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas:
+            "left right right";
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1101px) {
+    .footer {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas:
+            "left right";
+        /* ← вот так! */
+        gap: 20px;
+    }
+}
+
+/* Mobile: 1 колонка */
+@media (max-width: 767px) {
+    .footer {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "left"
+            "right";
+    }
+}
+
+.blockLeft {
+    height: 160px;
+    background: #fff;
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    flex-direction: column;
+    grid-area: left;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.comp {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.blockRight {
+    height: 160px;
+    background: #fff;
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    flex-direction: column;
+    grid-area: right;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.social {
+    display: grid;
+    grid-template-columns:repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 15px;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .card-icon {
+        align-self: flex-end;
+        bottom: -50px;
+        right: -50px;
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+
+    .card {
+        flex-direction: column;
+        text-align: start;
+    }
+
+    .card-text {
+        margin-bottom: 20px;
+    }
+
+    .card-icon {
+        align-self: flex-end;
+    }
+}
+
+/* Выпадающее мобильное меню */
+.mobile-menu {
+    display: none;
+    /* по умолчанию скрыто */
+    flex-direction: column;
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    gap: 12px;
+}
+
+.mobile-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+.mobile-menu a:hover {
+    background-color: #333;
+}
+
+/* Анимация появления (опционально) */
+.mobile-menu.active {
+    display: flex;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

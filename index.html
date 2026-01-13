@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phaeton</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="media/logo.svg" alt="logo">
+        </div>
+        <div class="header-title">Phaeton</div>
+        <div class="menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu">
+        <a href="#">Главная</a>
+        <a href="#">Услуги</a>
+        <a href="#">О нас</a>
+        <a href="#">Контакты</a>
+    </nav>
+
+    <div class="grid">
+        <!-- Карточка 1 -->
+        <div class="card card-blue">
+            <div class="card-text">
+                <div class="card-title">Высокое качество разработки</div>
+                <div class="card-desc">С нуля подбираем стек и технологии под ваш проект</div>
+            </div>
+            <div class="card-icon">
+                <img src="media/back1.svg" alt="bg">
+            </div>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="card card-orange">
+            <div class="card-text">
+                <div class="card-title">Экономим время</div>
+                <div class="card-desc">Быстро и оперативно решаем то что нужно для вашего сайта и улучшений метрики
+                </div>
+            </div>
+            <div class="card-icon">
+                <img src="media/back2.svg" alt="bg">
+            </div>
+        </div>
+
+        <!-- Карточка 3 -->
+        <div class="card card-green">
+            <div class="card-text">
+                <div class="card-title">Продуманный дизайнер</div>
+                <div class="card-desc">Создаем продающий дизайн сайта основываясь на вашем бизнесе</div>
+            </div>
+            <div class="card-icon">
+                <img src="media/back3.svg" alt="bg">
+            </div>
+        </div>
+
+        <!-- Карточка 4 -->
+        <div class="card card-gray">
+            <div class="card-text">
+                <div class="card-title">Сборка сайтов в нашем конструкторе</div>
+                <div class="card-desc">Вы сможете разработать самостоятельно дизайн сайта с нуля</div>
+            </div>
+            <div class="card-icon">
+                <img src="media/back4.svg" alt="bg">
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-text">
+                <div class="card-title">SEO-оптимизация</div>
+                <div class="card-desc">Повышаем видимость сайта в поисковиках и привлекаем клиентов</div>
+            </div>
+            <div class="card-icon">
+                <img src="media/back5.svg" alt="bg">
+            </div>
+        </div>
+
+        <a href="#" class="card card-portfolio">
+            <div class="card-text">
+                <div class="card-title">Готовые кейсы и решения</div>
+                <div class="card-desc">Смотрите реальные проекты, которые мы создали для бизнесов как ваш.</div>
+            </div>
+            <div class="card-icon">
+                <img src="media/back6.svg" alt="Портфолио">
+            </div>
+        </a>
+
+        <a href="#" class="card card-constructor">
+            <div class="card-text">
+                <div class="card-title">Визуальный конструктор сайтов</div>
+                <div class="card-desc">Создавайте сайт без кода — просто перетаскивайте блоки и настраивайте дизайн.</div>
+            </div>
+            <div class="card-icon">
+                <img src="media/back7.svg" alt="Конструктор">
+            </div>
+        </a>
+
+        <!-- Карточка 4 -->
+        <form action="" method="post" class="card card-white contact-form">
+            <h3>Напишите нам</h3>
+            <input class="input" type="text" name="name" placeholder="Имя">
+            <input class="input" type="tel" name="tel" placeholder="Телефон">
+            <input class="btn" type="submit" value="Отправить">
+        </form>
+    </div>
+    <div class="footer">
+        <div class="blockLeft">
+            <div class="comp">
+                <img src="media/logo2.svg" alt="logo">
+                <p>Phaeton</p>
+            </div>
+            <p>&copy; 2026 <span lang="ru">Все права защищены.</span></p>
+        </div>
+
+        <div class="blockRight">
+            <div class="social">
+                <img src="media/social/telega.svg" alt="">
+                <img src="media/social/insta.svg" alt="">
+                <img src="media/social/vk.svg" alt="">
+                <img src="media/social/youtube.svg" alt="">
+                <img src="media/social/ripple.svg" alt="">
+            </div>
+            <div class="pol">
+                <p>Политика конфиденциальности</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const menuIcon = document.querySelector('.menu-icon');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            menuIcon.addEventListener('click', function () {
+                mobileMenu.classList.toggle('active');
+            });
+
+            // Закрывать меню при клике вне его (опционально)
+            document.addEventListener('click', function (event) {
+                if (
+                    !menuIcon.contains(event.target) &&
+                    !mobileMenu.contains(event.target) &&
+                    mobileMenu.classList.contains('active')
+                ) {
+                    mobileMenu.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
